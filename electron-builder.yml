@@ -1,0 +1,27 @@
+appId: com.fansly.chatbot
+productName: "Fansly AI"
+extraMetadata:
+  version: 0.1.0
+files:
+  # Включаем только собранные бандлы и runtime-зависимости
+  - dist/**
+  - package.json
+  # node_modules будет пронанесён автоматически как runtime deps после prod prune
+extraResources:
+  # Копируем иконку в resources для использования в runtime
+  - from: build/icon.png
+    to: icon.png
+asar: true
+directories:
+  buildResources: build
+  output: .
+artifactName: '${productName}.${ext}'
+win:
+  icon: build/icon.png
+  executableName: "Fansly AI"
+  target:
+    - target: dir
+      arch:
+        - x64
+
+

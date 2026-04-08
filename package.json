@@ -1,0 +1,50 @@
+{
+  "name": "fansly-ai",
+  "version": "0.1.0",
+  "description": "Desktop app for Fansly messaging automation (Electron + React + Playwright)",
+  "license": "MIT",
+  "author": "Open Source Maintainers",
+  "type": "commonjs",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "clean": "rimraf dist",
+    "build:main": "tsup electron/main.ts electron/preload.ts --out-dir dist/main --format cjs --minify --sourcemap --external electron",
+    "build:worker": "tsup worker/index.ts worker/selectors.ts worker/gateway.ts worker/types.ts --out-dir dist/worker --format cjs --minify --sourcemap",
+    "build:renderer": "vite build --config renderer/vite.config.ts",
+    "build": "npm run clean && npm run build:main && npm run build:worker && npm run build:renderer",
+    "build:prod:main": "tsup electron/main.ts electron/preload.ts --out-dir dist/main --format cjs --minify --external electron",
+    "build:prod:worker": "tsup worker/index.ts worker/selectors.ts worker/gateway.ts worker/types.ts --out-dir dist/worker --format cjs --minify",
+    "build:prod:renderer": "vite build --config renderer/vite.config.ts --mode production",
+    "build:prod": "npm run clean && npm run build:prod:main && npm run build:prod:worker && npm run build:prod:renderer",
+    "dev:electron": "node scripts/dev-electron.js",
+    "dev": "concurrently \"vite --config renderer/vite.config.ts\" \"tsup electron/main.ts electron/preload.ts --watch --out-dir dist/main --format cjs --external electron\" \"tsup worker/index.ts --watch --out-dir dist/worker --format cjs\" \"npm:dev:electron\"",
+    "start": "electron .",
+    "pack:win": "electron-builder --win dir",
+    "release:win": "npm run build:prod && electron-builder --win dir",
+    "rebuild:native": "electron-builder install-app-deps",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "fs-extra": "^11.2.0",
+    "playwright-core": "^1.48.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.3.1",
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^31.2.1",
+    "electron-builder": "^24.13.3",
+    "rimraf": "^5.0.5",
+    "tsup": "^8.1.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.1",
+    "wait-on": "^7.2.0"
+  }
+}
